@@ -4,10 +4,12 @@ using Microsoft.IdentityModel.Tokens;
 using System.Text;
 using System.Security.Claims;
 using Job_Portal.Data;
+using Job_Portal.Service;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
+builder.Services.AddScoped<IJobService, JobService>();
 
 builder.Services.AddDbContext<ApplicationDbContext>
 (options => 

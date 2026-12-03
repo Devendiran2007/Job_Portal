@@ -44,7 +44,7 @@ public class AuthController : ControllerBase
         return new JwtSecurityTokenHandler().WriteToken(token);
     }
 
-    [HttpPost("register")]
+    [HttpPost("/register")]
     public  IActionResult Register([FromBody] RegisterDto registerdto){
 
         var existingUser =  _context.Users.FirstOrDefault(u => u.Email == registerdto.Email);
@@ -70,7 +70,7 @@ public class AuthController : ControllerBase
         });
     }
 
-    [HttpPost("login")]
+    [HttpPost("/login")]
     public  IActionResult Login([FromBody] LoginDto logindto) {
 
         var user =  _context.Users.FirstOrDefault(u => u.Email == logindto.Email);
@@ -88,13 +88,13 @@ public class AuthController : ControllerBase
         });
     }
 
-    [HttpGet("testJWT")]
+    [HttpGet("/testJWT")]
     [Authorize]
     public IActionResult test() {
         return Ok("The JWT is Working");
     }
 
-    [HttpGet("testrole")]
+    [HttpGet("/testrole")]
     [Authorize(Roles = "Employer,Candidate")]
     public IActionResult testing() {
         var role = User.FindFirst(ClaimTypes.Role)?.Value;
